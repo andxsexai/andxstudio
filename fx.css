@@ -7,3 +7,6 @@
 #fxglow.hot i{animation-duration:1.4s;background:radial-gradient(circle,#e3a8ff77,#b555eb33 45%,transparent 70%)}
 @keyframes fxbreath{0%,100%{scale:.82;opacity:.65}50%{scale:1.18;opacity:1}}
 @media (prefers-reduced-motion:reduce){#fxglow{display:none}}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tier-low .fx .fx-i{--ry:20px}
+@media (hover:none){.features>*:hover,.pill:hover,.pay:hover,.circle:hover,.social a:hover,button.row:hover,a.row:hover{transform:none}}

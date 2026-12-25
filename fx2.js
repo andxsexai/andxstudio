@@ -26,7 +26,7 @@
   let raf=0,last=0,mxg=-1e4,myg=-1e4,ready=false;
   addEventListener("pointermove",e=>{mxg=e.clientX;myg=e.clientY},{passive:true});
   function seed(st){
-    const c=st.cfg,k=(low||innerWidth<900)?.5:1;
+    const c=st.cfg,k=window.ANDX?ANDX.k:((low||innerWidth<900)?.5:1);
     const area=Math.min(3,Math.max(.6,st.w*st.h/(1400*850)));
     st.dust=Array.from({length:Math.round(c.dust*k*area)},()=>({
       x:rnd(0,st.w),y:rnd(0,st.h),vx:rnd(-8,8),vy:-rnd(6,22),s:rnd(6,c.dustMax),ph:rnd(0,6.28)
@@ -60,7 +60,7 @@
     const inside=mx>0&&my>0&&mx<w&&my<h;
     ctx.setTransform(st.dpr,0,0,st.dpr,0,0);
     ctx.clearRect(0,0,w,h);
-    for(const p of st.lets){
+    for(const p of st.lets.slice(0,Math.ceil(st.lets.length*(window.ANDX?ANDX.live:1)))){
       p.x+=(p.vx*sp+Math.sin(t*.35*sp+p.ph)*14*sp)*dt;
       p.y+=p.vy*sp*dt;p.rot+=p.vr*sp*dt;
       if(inside){
@@ -76,7 +76,7 @@
       const sp1=sprites[p.ch];if(sp1)ctx.drawImage(sp1,-s/2,-s/2,s,s);
       ctx.restore();
     }
-    for(const p of st.dust){
+    for(const p of st.dust.slice(0,Math.ceil(st.dust.length*(window.ANDX?ANDX.live:1)))){
       p.x+=(p.vx*sp+Math.sin(t*.7*sp+p.ph)*8*sp)*dt;
       p.y+=p.vy*sp*dt;
       if(inside){
