@@ -1,0 +1,39 @@
+(()=>{
+  const KEY="andx-consent-v1";
+  let state=null;
+  try{state=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+  const subs=[];
+  const api=window.andxConsent={
+    get:()=>state,
+    analytics:()=>!!(state&&state.analytics),
+    onAnalytics(cb){subs.push(cb);if(api.analytics())cb()},
+    open:()=>show()
+  };
+  function save(v){
+    state={necessary:true,analytics:!!v,ts:Date.now()};
+    try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+    if(state.analytics)subs.forEach(f=>f());
+  }
+  function show(){
+    if(document.getElementById("cookie-bar"))return;
+    const bar=document.createElement("div");
+    bar.id="cookie-bar";bar.setAttribute("role","dialog");bar.setAttribute("aria-label","Согласие на cookie");
+    const p=document.createElement("p");
+    p.textContent="Cookie: только необходимые. Аналитика — с вашего согласия. ";
+    const a=document.createElement("a");a.href="privacy.html";a.textContent="Политика";p.append(a);
+    const row=document.createElement("div");
+    const no=document.createElement("button");no.type="button";no.textContent="Только необходимые";
+    const yes=document.createElement("button");yes.type="button";yes.className="ok";yes.textContent="Принять";
+    no.onclick=()=>{save(false);bar.remove()};
+    yes.onclick=()=>{save(true);bar.remove()};
+    row.append(no,yes);bar.append(p,row);document.body.append(bar);
+  }
+  if(/[?&]reset-cookie/.test(location.search)){try{localStorage.removeItem(KEY)}catch(e){}state=null}if(!state)show();
+  document.addEventListener("click",e=>{if(e.target.closest("[data-cookie-settings]")){e.preventDefault();show()}});
+  const harden=()=>document.querySelectorAll('a[target="_blank"]').forEach(a=>{
+    const rel=new Set((a.getAttribute("rel")||"").split(/\s+/).filter(Boolean));
+    rel.add("noopener");rel.add("noreferrer");a.setAttribute("rel",[...rel].join(" "));
+  });
+  harden();
+  new MutationObserver(harden).observe(document.documentElement,{childList:true,subtree:true});
+})();

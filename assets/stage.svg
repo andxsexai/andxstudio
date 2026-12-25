@@ -1,0 +1,13 @@
+<svg viewBox="0 0 1672 941" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="top" x2="0" y2="1"><stop offset=".065" stop-color="black"/><stop offset=".116" stop-color="white"/><stop offset=".91" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="13"/></filter>
+  <mask id="trim">
+   <rect width="1672" height="941" fill="url(#top)"/>
+   <path filter="url(#soft)" d="M-50 495H466L505 619 461 825 323 822 0 784H-50ZM1250 483H1720V880H1273Z M0 851H359V950H0ZM1360 840H1720V950H1360Z" fill="black"/>
+   <path d="M0 503H463V645H420V679H465V764H430V807H351V768H0ZM1275 485H1672V821H1275Z M0 864H320V941H0ZM1390 857H1672V941H1390Z" fill="black"/>
+  <path d="M715 300L935 278 970 434 1112 435 1188 505 1240 671 1030 795 857 614Z" fill="black"/>
+  </mask>
+ </defs>
+ <rect width="1672" height="941" fill="white" mask="url(#trim)"/>
+</svg>

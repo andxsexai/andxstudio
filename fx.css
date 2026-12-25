@@ -1,0 +1,9 @@
+@property --ry{syntax:"<length>";inherits:true;initial-value:0px}
+.fx .fx-i{--ry:70px;opacity:0;scale:.95;translate:0 calc(var(--ry) + var(--drift,0px)*.35);transition:opacity .9s cubic-bezier(.2,.7,.2,1) calc(var(--i,0)*90ms),scale .9s cubic-bezier(.2,.7,.2,1) calc(var(--i,0)*90ms),--ry 1s cubic-bezier(.2,.7,.2,1) calc(var(--i,0)*90ms)}
+.fx .fx-in .fx-i{--ry:0px;opacity:1;scale:1}
+#fxglow{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:9998;opacity:0;transition:opacity .4s}
+#fxglow.on{opacity:1}
+#fxglow i{position:absolute;left:-90px;top:-90px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#c36ef555,#8a4de022 45%,transparent 70%);mix-blend-mode:screen;animation:fxbreath 2.8s ease-in-out infinite}
+#fxglow.hot i{animation-duration:1.4s;background:radial-gradient(circle,#e3a8ff77,#b555eb33 45%,transparent 70%)}
+@keyframes fxbreath{0%,100%{scale:.82;opacity:.65}50%{scale:1.18;opacity:1}}
+@media (prefers-reduced-motion:reduce){#fxglow{display:none}}
