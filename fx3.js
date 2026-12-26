@@ -1,5 +1,5 @@
 (()=>{
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches||!matchMedia("(pointer:fine)").matches)return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||!matchMedia("(pointer:fine)").matches||matchMedia("(hover:none)").matches)return;
   const low=(navigator.hardwareConcurrency||8)<=4;
   const N=low?26:44;
   const cv=document.createElement("canvas");

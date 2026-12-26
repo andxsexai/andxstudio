@@ -20,7 +20,7 @@
     bar.id="cookie-bar";bar.setAttribute("role","dialog");bar.setAttribute("aria-label","Согласие на cookie");
     const p=document.createElement("p");
     p.textContent="Cookie: только необходимые. Аналитика — с вашего согласия. ";
-    const a=document.createElement("a");a.href="privacy.html";a.textContent="Политика";p.append(a);
+    const a=document.createElement("button");a.type="button";a.dataset.panel="privacy";a.textContent="Политика";a.style.cssText="color:#e3a8ff;text-decoration:underline;text-underline-offset:2px;background:none;border:0;padding:0;font:inherit";p.append(a);
     const row=document.createElement("div");
     const no=document.createElement("button");no.type="button";no.textContent="Только необходимые";
     const yes=document.createElement("button");yes.type="button";yes.className="ok";yes.textContent="Принять";

@@ -12,7 +12,7 @@
   g.id="fxglow";g.innerHTML="<i></i>";document.body.append(g);
   let tx=innerWidth/2,ty=innerHeight/2,x=tx,y=ty,raf=0;
   const tick=()=>{
-    x+=(tx-x)*.14;y+=(ty-y)*.14;
+    x+=(tx-x)*.22;y+=(ty-y)*.22;
     g.style.transform="translate3d("+x+"px,"+y+"px,0)";
     raf=(Math.abs(tx-x)+Math.abs(ty-y)>.3)?requestAnimationFrame(tick):0;
   };

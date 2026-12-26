@@ -1,9 +1,12 @@
 #cookie-bar{position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:10000;width:min(290px,calc(100vw - 28px));padding:12px 14px;border:1px solid #d5b2ff2e;border-radius:20px;background:#17101fcc;backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);color:#efdcff;font:500 12px/1.4 Montserrat,Arial,sans-serif;box-shadow:0 8px 30px #0008,0 0 0 1px #0004;animation:cbIn .6s cubic-bezier(.2,.9,.25,1) .5s both}
 #cookie-bar p{margin:0 0 10px}
-#cookie-bar a{color:#e3a8ff;text-decoration:underline;text-underline-offset:2px}
+#cookie-bar a,#cookie-bar button[data-panel]{color:#e3a8ff;text-decoration:underline;text-underline-offset:2px;background:none;border:0;padding:0;font:inherit;flex:none}
 #cookie-bar div{display:flex;gap:8px}
 #cookie-bar button{flex:1;padding:8px 10px;border-radius:999px;border:1px solid #c790ea55;color:#efdcff;background:#ffffff12;font:inherit;font-weight:700;font-size:11.5px}
 #cookie-bar button.ok{background:linear-gradient(120deg,#9b4de0,#c36ef5);color:#fff;border-color:transparent}
 @keyframes cbIn{from{translate:130% 0;opacity:0}to{translate:0 0;opacity:1}}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:600px){
+  #cookie-bar{left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));width:auto}
+}
 @media (max-width:900px){.fx .fx-i{--ry:36px}}

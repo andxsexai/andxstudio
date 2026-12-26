@@ -26,7 +26,8 @@
   let raf=0,last=0,mxg=-1e4,myg=-1e4,ready=false;
   addEventListener("pointermove",e=>{mxg=e.clientX;myg=e.clientY},{passive:true});
   function seed(st){
-    const c=st.cfg,k=window.ANDX?ANDX.k:((low||innerWidth<900)?.5:1);
+    const phone=innerWidth<901||(window.ANDX&&ANDX.phone);
+    const c=st.cfg,k=(window.ANDX?ANDX.k:((low||innerWidth<900)?.5:1))*(phone?.72:1);
     const area=Math.min(3,Math.max(.6,st.w*st.h/(1400*850)));
     st.dust=Array.from({length:Math.round(c.dust*k*area)},()=>({
       x:rnd(0,st.w),y:rnd(0,st.h),vx:rnd(-8,8),vy:-rnd(6,22),s:rnd(6,c.dustMax),ph:rnd(0,6.28)
@@ -45,7 +46,8 @@
     const st={sec,cv,ctx:cv.getContext("2d"),cfg,w:1,h:1,dpr:1,dust:[],lets:[],vis:false};
     new ResizeObserver(()=>{
       const r=sec.getBoundingClientRect();
-      st.dpr=Math.min(devicePixelRatio||1,1.5,Math.sqrt(2500000/Math.max(1,r.width*r.height)));
+      const phone=innerWidth<901||(window.ANDX&&ANDX.phone);
+      st.dpr=Math.min(devicePixelRatio||1,phone?1.2:1.5,Math.sqrt((phone?1400000:2500000)/Math.max(1,r.width*r.height)));
       st.w=Math.max(1,r.width);st.h=Math.max(1,r.height);
       cv.width=Math.round(st.w*st.dpr);cv.height=Math.round(st.h*st.dpr);
       seed(st);
@@ -103,7 +105,8 @@
   }
   function kick(){if(ready&&!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
   document.addEventListener("visibilitychange",kick);
-  all.forEach((s,i)=>{const k=i===0?0:Math.min(i,4);make(s,i===0?{letters:11,dust:70,speed:1,lA:.2,letMax:120,dustMax:18,swirl:false}:{letters:16+k*2,dust:110+k*12,speed:1.6+(i%2)*.7,lA:.26,letMax:140,dustMax:22,swirl:i%2===1})});
+  const phone=innerWidth<901||(window.ANDX&&ANDX.phone);
+  all.forEach((s,i)=>{const k=i===0?0:Math.min(i,4);make(s,i===0?{letters:phone?5:11,dust:phone?36:70,speed:1,lA:phone?.14:.2,letMax:phone?54:120,dustMax:phone?12:18,swirl:false}:{letters:phone?7+k:16+k*2,dust:phone?48+k*8:110+k*12,speed:1.35+(i%2)*.45,lA:phone?.18:.26,letMax:phone?62:140,dustMax:phone?14:22,swirl:i%2===1})});
   (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{
     LET.forEach(ch=>{sprites[ch]=glyph(ch)});ready=true;kick();
   });

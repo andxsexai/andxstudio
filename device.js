@@ -13,7 +13,7 @@
   if(save||reduce)score=0;
   const tier=score>=4?"high":score>=2?"mid":"low";
   const K={high:1,mid:.6,low:.35};
-  const A=w.ANDX={tier,phone,touch:coarse,reduce,save,k:phone?Math.min(K[tier],.6):K[tier],live:1,fps:60};
+  const A=w.ANDX={tier,phone,touch:coarse,reduce,save,k:phone?Math.min(K[tier],.78):K[tier],live:1,fps:60};
   d.classList.add("tier-"+tier);
   if(phone)d.classList.add("dev-phone");
   if(coarse)d.classList.add("dev-touch");
