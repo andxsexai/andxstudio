@@ -407,7 +407,14 @@ progress{width:100%;height:8px;accent-color:#db94ff}
   .menu{width:44px;height:44px;padding:14px 10px;align-content:center}
   .pay{min-height:40px}
   .social a{min-width:36px;min-height:36px}
-  .stage{min-height:100dvh;overflow:hidden}
+  .stage{
+    min-height:100dvh;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse at 84% 24%,#5a2d76 0,transparent 42%),
+      radial-gradient(ellipse at 16% 30%,#2a183c 0,transparent 36%),
+      radial-gradient(ellipse at 70% 58%,#241433 0,transparent 40%);
+  }
   .art{
     width:100%;
     height:auto;
@@ -424,11 +431,10 @@ progress{width:100%;height:8px;accent-color:#db94ff}
     aspect-ratio:auto;
   }
   .back{
+    background-image:url(assets/andx-mobile.webp);
     background-size:100% 100%;
-    mask:url(assets/stage.svg) center/100% 100% no-repeat,linear-gradient(#000 84%,transparent);
-    -webkit-mask:url(assets/stage.svg) center/100% 100% no-repeat,linear-gradient(#000 84%,transparent);
-    mask-composite:intersect;
-    -webkit-mask-composite:source-in;
+    mask:url(assets/stage-mobile.svg) center/100% 100% no-repeat;
+    -webkit-mask:url(assets/stage-mobile.svg) center/100% 100% no-repeat;
   }
   .portrait{
     clip-path:url(#person);
