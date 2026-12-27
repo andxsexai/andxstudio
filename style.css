@@ -427,47 +427,35 @@ progress{width:100%;height:8px;accent-color:#db94ff}
     justify-content:flex-start;
     padding-top:calc(var(--bar) - 12px + env(safe-area-inset-top,0px));
     gap:clamp(12px,4.5vw,24px);
-    background:radial-gradient(ellipse 96% 48% at 48% 31%,#4a2465 0,#1d102d 62%,transparent 100%);
+    background:linear-gradient(#100c1b 45%,var(--bg) 78%);
   }
   .art{
     aspect-ratio:3/4;
     margin-bottom:-36vw;
     isolation:isolate;
     overflow:hidden;
-    background:radial-gradient(ellipse at 85% 49%,#9442bf5e,transparent 35%),
-      radial-gradient(ellipse at 19% 52%,#b657d948,transparent 32%);
+    background:#100c1b;
     -webkit-mask:linear-gradient(#000 73%,transparent 98%);
     mask:linear-gradient(#000 73%,transparent 98%);
   }
-  /* The same image on both sides of the lettering keeps the hair aligned during scroll. */
-  .back,.portrait{
-    inset:6% 0 auto;
+  /* The gap between ANDX and STARS sits behind the cheek and ear. */
+  .back{display:none}
+  .portrait{
+    z-index:2;
+    inset:3% 0 auto;
+    clip-path:none;
     background-image:url(assets/hero-phone.webp);
     transform-origin:50% 35%;
-    transform:translate3d(var(--px,0px),var(--py,0px),0) scale(var(--pz,1));
-  }
-  .back{
-    z-index:0;
     -webkit-mask:url(assets/hero-phone.svg) center/100% 100% no-repeat;
     mask:url(assets/hero-phone.svg) center/100% 100% no-repeat;
   }
-  .portrait{
-    z-index:2;
-    clip-path:none;
-    -webkit-mask:url(assets/hero-foreground.svg) center/100% 100% no-repeat;
-    mask:url(assets/hero-foreground.svg) center/100% 100% no-repeat;
-  }
-  .flare{
-    z-index:3;
-    background:radial-gradient(ellipse at 12% 25%,#f8cbff45,transparent 9%),
-      radial-gradient(ellipse at 91% 19%,#efbfff55,transparent 8%);
-  }
+  .flare{display:none}
   .phone-word{
-    display:block;position:absolute;inset:6.5% 3% auto;width:94%;height:auto;aspect-ratio:740/117;
+    display:block;position:absolute;inset:37.5% 0 auto;width:100%;height:auto;aspect-ratio:705/117;
     z-index:1;
-    transform:translate3d(var(--bx,0px),calc(var(--by,0px) * .35),0);
-    background:url(assets/andxstars.svg) center/contain no-repeat;
-    filter:drop-shadow(0 3px 4px #16031f) drop-shadow(0 0 11px #cd65ff5c);
+    transform:translate3d(var(--bx,0px),calc(var(--by,0px) * .68),0);
+    background:url(assets/andxstars-center.svg) center/contain no-repeat;
+    filter:drop-shadow(0 2px 3px #100817);
   }
   .hero-copy{margin-inline:4%;text-align:center}
   .profession{font-size:5.5vw;letter-spacing:.06em;margin:auto;white-space:nowrap}
