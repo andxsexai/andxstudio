@@ -18,14 +18,14 @@
   <link rel="preload" as="image" href="assets/andx.webp" media="(width > 900px)" fetchpriority="high">
   <link rel="preload" href="assets/fonts/montserrat-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261228d">
-  <link rel="stylesheet" href="fx.css?v=20261228b">
-  <link rel="stylesheet" href="safe.css?v=20261228b">
-  <script defer src="device.js?v=20261228b"></script>
-  <script defer src="catalog.js?v=20261228b"></script>
-  <script defer src="studio.js?v=20261228b"></script>
-  <script defer src="life.js?v=20261228b"></script>
-  <script defer src="motion.js?v=20261228b"></script>
+  <link rel="stylesheet" href="style.css?v=20261228e">
+  <link rel="stylesheet" href="fx.css?v=20261228e">
+  <link rel="stylesheet" href="safe.css?v=20261228e">
+  <script defer src="device.js?v=20261228e"></script>
+  <script defer src="catalog.js?v=20261228e"></script>
+  <script defer src="studio.js?v=20261228e"></script>
+  <script defer src="quest.js?v=20261228e"></script>
+  <script defer src="motion.js?v=20261228e"></script>
 </head>
 <body>
   <a class="skip" href="#services">Перейти к услугам</a>
@@ -144,33 +144,33 @@
         <h3>Биометрия личности</h3>
         <p>За час разберём одну цель, выясним, что мешает сдвинуться с места, и подберём инструменты ИИ. В конце встречи составим план первых шагов.</p>
         <button class="pill" data-order="bio">Записаться · 3 000 ₽ <svg><use href="#go"/></svg></button>
-        <div class="inline"><button data-order="ai">Обучение нейросетям ↗</button><button data-order="setup">Помощь с настройкой ↗</button></div>
+        <div class="inline"><button data-order="ai">Обучение нейросетям ↗</button><button data-order="setup">Помощь с настройкой ↗</button><a href="#quest">Пройти ANDX Quest бесплатно ↓</a></div>
       </div>
       <canvas id="helix" class="float-art" aria-hidden="true"></canvas>
     </section>
-    <section id="app" class="chapter flip" data-name="Создание приложений">
-      <div class="copy"><div class="eyebrow">08 / 10 &nbsp; Приложения</div>
-        <h2>От эскиза<br><em>до приложения</em></h2>
-        <p>Пройдём путь от идеи до работающего прототипа на телефоне. Для начала настройте демоверсию таймера концентрации.</p>
-        <button class="pill" data-order="app">Обсудить обучение <svg><use href="#go"/></svg></button>
+    <section id="quest" class="chapter" data-name="ANDX Quest">
+      <div class="copy" id="app">
+        <div class="eyebrow">08 / 10 &nbsp; Игра</div>
+        <h2>ANDX <em>Quest</em></h2>
+        <h3>Что мешает тебе начать?</h3>
+        <p>Выбери цель и пройди шесть уровней. Здесь нет правильных ответов. Первый совет откроется через пять вопросов.</p>
+        <div class="q-rewards" aria-label="Награды за прохождение">
+          <span><b>05</b>Совет</span><span><b>15</b>Шаблон</span><span><b>30</b>План и бонус</span>
+        </div>
+        <a id="open-result" href="#result" class="text-btn">Мои награды ↓</a>
       </div>
-      <div class="phone glass"><i></i><small>ANDX &nbsp; / &nbsp; ФОКУС</small>
-        <div class="dial"><output id="time">25:00</output></div>
-        <div class="times"><button data-min="5">5 мин</button><button data-min="15">15 мин</button><button data-min="25" aria-pressed="true">25 мин</button></div>
-        <button id="start" class="pill">Начать</button><button id="reset">Сбросить</button>
+      <div class="q-card glass" id="quest-card">
+        <div id="q-stage" aria-live="polite" aria-atomic="true"></div>
+        <small id="q-save">Прогресс сохраняется в этом браузере.</small>
       </div>
     </section>
-    <section id="life" class="chapter" data-name="Планер и баланс">
-      <div class="copy"><div class="eyebrow">09 / 10 &nbsp; Личный планер</div>
-        <h2>Мой<br><em>баланс</em></h2>
-        <p>Оцените восемь сфер жизни по шкале от 1 до 10. Выберите, чему хотите уделить время, и добавьте маленький шаг в план дня.</p>
-        <button class="pill" data-panel="planner">Открыть планер <svg><use href="#go"/></svg></button>
-        <small>Демо · Данные остаются в этом браузере</small>
+    <section id="result" class="chapter" data-name="Мой план и бонус">
+      <div id="life" class="copy">
+        <div class="eyebrow">09 / 10 &nbsp; Мой результат</div>
+        <h2 tabindex="-1" id="q-title">Твоя <em>неделя</em></h2>
+        <div id="q-summary"></div>
       </div>
-      <div class="wheel">
-        <svg id="radar" viewBox="-180 -155 360 310" aria-label="Колесо баланса"></svg>
-        <div id="rate"></div>
-      </div>
+      <div id="q-prize" class="q-card glass"></div>
     </section>
     <section id="contact" class="chapter" data-name="Контакты">
       <div class="wide">
@@ -199,10 +199,10 @@
   <dialog aria-labelledby="modal-title"><button class="close" aria-label="Закрыть">×</button><div id="modal"></div></dialog>
   <div id="pointer" aria-hidden="true"><svg viewBox="0 0 36 38"><path d="M4 3 31 19 18 21 14 33Z" stroke="#fff" stroke-width="1.7" fill="#973ce8" fill-opacity=".72" stroke-linejoin="round"/></svg></div>
   <noscript>Для интерактивных разделов включите JavaScript. <a href="https://t.me/andxxstars">Запись через Telegram</a></noscript>
-  <script src="fx.js?v=20261228b" defer></script>
-  <script src="fx2.js?v=20261228b" defer></script>
-  <script src="fx3.js?v=20261228b" defer></script>
-  <script src="safe.js?v=20261228b" defer></script>
-  <script src="touch.js?v=20261228b" defer></script>
+  <script src="fx.js?v=20261228e" defer></script>
+  <script src="fx2.js?v=20261228e" defer></script>
+  <script src="fx3.js?v=20261228e" defer></script>
+  <script src="safe.js?v=20261228e" defer></script>
+  <script src="touch.js?v=20261228e" defer></script>
 </body>
 </html>

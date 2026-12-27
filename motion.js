@@ -135,7 +135,7 @@
         s.style.setProperty("--drift",(-position*motion*(mobile?14:42)).toFixed(2)+"px");
       }
     }
-    const group={artist:"about",design:"projects",app:"ai",life:"ai"};
+    const group={artist:"about",design:"projects",quest:"ai",result:"ai"};
     $$("nav a").forEach(a=>{
       if(a.hash==="#"+(group[current]||current))a.setAttribute("aria-current","location");
       else a.removeAttribute("aria-current");

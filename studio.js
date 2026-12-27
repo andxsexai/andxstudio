@@ -75,14 +75,24 @@ function panel(type) {
     case "catalog":
       show("Услуги и цены",(isPromo()?'<button data-promo class="text-btn" data-order="free">30 минут бесплатно до 31 декабря ↗</button>':"")+serviceRows(serviceKeys));
       break;
-    case "planner": openPlanner(); break;
     case "privacy":
-      show("Данные и cookie",`<p>Сайт не ставит рекламные или аналитические cookie. Оценки, привычки и задачи сохраняются только в локальном хранилище браузера на этом устройстве.</p>
+      show("Данные и cookie",`<p>Сайт не ставит рекламные или аналитические cookie. Ответы в ANDX Quest, выбор бонуса и отметки о выполнении сохраняются в этом браузере. Результат рассчитывается на устройстве.</p>
+      <p>Если решишь обсудить план, можно отредактировать короткое резюме перед переходом в Telegram. Полный список ответов остаётся на устройстве.</p>
       <p>Текст заявки формируется на устройстве. При переходе он передаётся Telegram в ссылке и открывается как черновик. Сообщение отправляете вы. Не указывайте пароли, данные карт и другую конфиденциальную информацию.</p>
       <p>Оплата проходит на сайте Lava.top. Хостинг, соцсети и внешние сервисы обрабатывают данные по своим правилам.</p>
       <div class="inline"><a href="https://telegram.org/privacy">Telegram ↗</a><a href="https://lava.top/">Lava.top ↗</a><a href="https://docs.github.com/ru/site-policy/privacy-policies/github-general-privacy-statement">GitHub ↗</a></div>
-      <button class="text-btn" id="purge">Очистить данные планера и баланса</button>`);
-      $("#purge").onclick=()=>{if(confirm("Удалить все задачи, привычки и оценки на этом устройстве?")){resetLife();$("#purge").textContent="Данные очищены";$("#purge").disabled=true}};
+      <button class="text-btn" id="purge-quest">Удалить прогресс квеста</button>
+      <button class="text-btn" id="purge" hidden>Удалить старые данные планера и баланса</button>`);
+      $("#purge-quest").onclick=()=>{
+        if(!confirm("Удалить ответы, бонус и отметки в плане на этом устройстве?"))return;
+        $("#purge-quest").textContent=andxQuest.reset()?"Прогресс удалён":"Не удалось очистить хранилище браузера";
+      };
+      try{$("#purge").hidden=!localStorage.getItem("andxstudio.life.v1")}catch{}
+      $("#purge").onclick=()=>{
+        if(!confirm("Удалить старые задачи, привычки и оценки на этом устройстве?"))return;
+        try{localStorage.removeItem("andxstudio.life.v1");$("#purge").textContent="Данные удалены";$("#purge").disabled=true}
+        catch{$("#purge").textContent="Не удалось очистить хранилище браузера"}
+      };
   }
 }
 function song(i){
