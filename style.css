@@ -434,28 +434,38 @@ progress{width:100%;height:8px;accent-color:#db94ff}
     margin-bottom:-36vw;
     isolation:isolate;
     overflow:hidden;
+    background:radial-gradient(ellipse at 85% 49%,#9442bf5e,transparent 35%),
+      radial-gradient(ellipse at 19% 52%,#b657d948,transparent 32%);
     -webkit-mask:linear-gradient(#000 73%,transparent 98%);
     mask:linear-gradient(#000 73%,transparent 98%);
   }
-  .back{
-    background:radial-gradient(ellipse at 85% 43%,#9442bf5e,transparent 35%),
-      radial-gradient(ellipse at 19% 46%,#b657d948,transparent 32%);
-    -webkit-mask:none;
-    mask:none;
-  }
-  .portrait{
-    clip-path:none;
+  /* The same image on both sides of the lettering keeps the hair aligned during scroll. */
+  .back,.portrait{
+    inset:6% 0 auto;
     background-image:url(assets/hero-phone.webp);
     transform-origin:50% 35%;
+    transform:translate3d(var(--px,0px),var(--py,0px),0) scale(var(--pz,1));
+  }
+  .back{
+    z-index:0;
     -webkit-mask:url(assets/hero-phone.svg) center/100% 100% no-repeat;
     mask:url(assets/hero-phone.svg) center/100% 100% no-repeat;
   }
+  .portrait{
+    z-index:2;
+    clip-path:none;
+    -webkit-mask:url(assets/hero-foreground.svg) center/100% 100% no-repeat;
+    mask:url(assets/hero-foreground.svg) center/100% 100% no-repeat;
+  }
   .flare{
-    background:radial-gradient(ellipse at 12% 19%,#f8cbff45,transparent 9%),
-      radial-gradient(ellipse at 91% 13%,#efbfff55,transparent 8%);
+    z-index:3;
+    background:radial-gradient(ellipse at 12% 25%,#f8cbff45,transparent 9%),
+      radial-gradient(ellipse at 91% 19%,#efbfff55,transparent 8%);
   }
   .phone-word{
-    display:block;position:absolute;inset:61% 3% auto;width:94%;height:auto;aspect-ratio:740/117;
+    display:block;position:absolute;inset:6.5% 3% auto;width:94%;height:auto;aspect-ratio:740/117;
+    z-index:1;
+    transform:translate3d(var(--bx,0px),calc(var(--by,0px) * .35),0);
     background:url(assets/andxstars.svg) center/contain no-repeat;
     filter:drop-shadow(0 3px 4px #16031f) drop-shadow(0 0 11px #cd65ff5c);
   }
