@@ -10,3 +10,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   #cookie-bar{left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));width:auto}
 }
 @media (max-width:900px){.fx .fx-i{--ry:36px}}
+#home>#cookie-bar{
+  position:relative;inset:auto;z-index:2;margin:0 auto;width:min(92%,720px);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:#17101f;backdrop-filter:none;-webkit-backdrop-filter:none;animation:none;
+}
+#home>#cookie-bar p{margin:0;font:inherit}
+#home>#cookie-bar div{flex:none}
+#home>#cookie-bar div button{flex:auto}
+@media(max-width:680px){
+  #home>#cookie-bar{display:block}
+  #home>#cookie-bar p{margin-bottom:10px}
+}

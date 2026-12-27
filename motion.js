@@ -4,24 +4,24 @@
   const fine=matchMedia("(hover:hover) and (pointer:fine)");
   const phone=()=>innerWidth<901||(window.ANDX&&ANDX.phone);
   const low=()=>navigator.connection?.saveData||navigator.hardwareConcurrency<4||(window.ANDX&&ANDX.tier==="low");
-  const header=$("header"), stage=$(".stage"),pointer=$("#pointer");
+  const header=$("header"), stage=$(".stage"), art=$(".art"),pointer=$("#pointer");
   const stars=$("#stars"),dna=$("#helix"),ctx=stars.getContext("2d",{alpha:true}),dc=dna.getContext("2d",{alpha:true});
   let dust=[];
   let mx=0,my=0,frame=0,dnaSeen=false,first=true,last=0,paintLast=0;
-  let w=0,h=0,dpr=1;
+  let w=0,h=0,artHeight=0,dpr=1;
   const seedDust=()=>{
     const n=low()?28:phone()?42:90;
     dust=Array.from({length:n},()=>[Math.random(),Math.random(),Math.random()]);
   };
   function fit(){
-    w=stage.clientWidth;h=stage.clientHeight;
+    w=stage.clientWidth;h=stage.clientHeight;artHeight=art.clientHeight;
     dpr=Math.min(devicePixelRatio||1,phone()?1.25:1.6);
     stars.width=Math.round(w*dpr);stars.height=Math.round(h*dpr);
     stars.style.width=w+"px";stars.style.height=h+"px";
     ctx.setTransform(dpr,0,0,dpr,0,0);
     dna.width=phone()?640:900;dna.height=phone()?720:1000;
     seedDust();
-    update();drawDNA(0);drawDust(0);
+    update();if(dnaSeen)drawDNA(0);drawDust(0);
   }
   function drawDust(t){
     ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -74,7 +74,7 @@
   function animate(now){
     frame=0;
     if(document.hidden||reduce.matches||(!first&&!dnaSeen))return;
-    const min=low()?22:16;
+    const min=low()?40:phone()?32:16;
     if(now-last>=min){
       if(first)drawDust(now/1000);
       if(dnaSeen)drawDNA(now/1000);
@@ -85,7 +85,10 @@
   function start(){if(!frame)frame=requestAnimationFrame(animate)}
   const observer=new IntersectionObserver(entries=>{
     for(const entry of entries){
-      if(entry.target===dna)dnaSeen=entry.isIntersecting;
+      if(entry.target===dna){
+        dnaSeen=entry.isIntersecting;
+        if(dnaSeen && reduce.matches)drawDNA(0);
+      }
       else first=entry.isIntersecting;
     }
     start();
@@ -104,11 +107,13 @@
     sx=ease(sx,mx,dt,k);sy=ease(sy,my,dt,k);sp=ease(sp,tp,dt,k);
     const p=motion*sp,shape=stage.style;
     shape.setProperty("--bx",(-sx*3*motion).toFixed(2)+"px");
-    shape.setProperty("--by",(-sy*2*motion+p*h*.095).toFixed(2)+"px");
-    shape.setProperty("--bz",(1+p*.11).toFixed(4));
-    shape.setProperty("--px",(sx*3*motion-p*w*(mobile?.012:.027)).toFixed(2)+"px");
-    shape.setProperty("--py",(sy*2*motion+p*h*(mobile?.08:.065)).toFixed(2)+"px");
-    shape.setProperty("--pz",(1.005+p*(mobile?.12:.38)).toFixed(4));
+    // The A starts at x=42 of 1672. Keep the whole word inside the viewport.
+    const travel=p*artHeight*(mobile ? .18 : .095);
+    shape.setProperty("--by",(-sy*2*motion+travel).toFixed(2)+"px");
+    shape.setProperty("--bz",(1+p*(mobile ? .018 : .032)).toFixed(4));
+    shape.setProperty("--px",(sx*3*motion-p*w*(mobile ? .008 : .019)).toFixed(2)+"px");
+    shape.setProperty("--py",(sy*2*motion+travel*(mobile ? 1 : .75)).toFixed(2)+"px");
+    shape.setProperty("--pz",(1+p*(mobile ? .14 : .27)).toFixed(4));
     if(Math.abs(mx-sx)>.0004||Math.abs(my-sy)>.0004||Math.abs(tp-sp)>.0004)smoothFrame=requestAnimationFrame(paint);
   }
   function kick(){if(!smoothFrame){paintLast=performance.now();smoothFrame=requestAnimationFrame(paint)}}
@@ -120,7 +125,7 @@
     tp=progress;
     if(y<=h+100)kick();
     let current="home";
-    const vh=visualViewport?.height||innerHeight;
+    const vh=window.visualViewport?.height||innerHeight;
     for(const s of chapters){
       const rect=s.getBoundingClientRect();
       if(rect.top<vh*.49)current=s.id;
@@ -153,8 +158,14 @@
   document.addEventListener("pointerout",e=>{if(!e.relatedTarget)hide()});
   document.addEventListener("keydown",hide);
   window.addEventListener("blur",hide);
-  window.addEventListener("resize",fit);
-  visualViewport?.addEventListener("resize",fit);
+  // The phone browser toolbar can change height on each frame during scroll.
+  if("ResizeObserver" in window){
+    const sizes=new ResizeObserver(()=>{
+      if(w!==stage.clientWidth||h!==stage.clientHeight||artHeight!==art.clientHeight)fit();
+    });
+    sizes.observe(stage); sizes.observe(art);
+  }else window.addEventListener("resize",fit);
+  window.visualViewport?.addEventListener("resize",requestUpdate);
   window.addEventListener("scroll",requestUpdate,{passive:true});
   reduce.addEventListener("change",()=>{hide();fit();start()});
   document.querySelectorAll(".reels button").forEach(tile=>{

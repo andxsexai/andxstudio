@@ -154,8 +154,31 @@ document.addEventListener("click",event=>{
   }
   if(target.matches('dialog a[href^="#"]'))dialog.close();
 });
+
+// The hero is the only full-size illustration needed before scrolling.
+function revealArt(element){
+  if(element.dataset.poster)element.poster=element.dataset.poster;
+  element.classList.remove("deferred");
+}
+const artwork=$$(".deferred,video[data-poster]");
+if("IntersectionObserver" in window){
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue;
+      revealArt(entry.target);
+      observer.unobserve(entry.target);
+    }
+  },{rootMargin:"0px 0px -1px"});
+  artwork.forEach(el=>observer.observe(el));
+}else artwork.forEach(revealArt);
+
 $$(".reels video").forEach(v=>{
-  const preview=()=>{if(!matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData)v.play().catch(()=>{})};
+  const preview=()=>{
+    if(navigator.connection?.saveData ||
+       !matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches)return;
+    if(!v.hasAttribute("src"))v.src=v.dataset.src;
+    v.play().catch(()=>{});
+  };
   v.parentElement.onmouseenter=preview;
   v.parentElement.onmouseleave=()=>v.pause();
   v.parentElement.onclick=()=>v.pause();

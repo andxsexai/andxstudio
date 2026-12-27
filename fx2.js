@@ -1,5 +1,5 @@
 (()=>{
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||window.ANDX?.save)return;
   const low=(navigator.hardwareConcurrency||8)<=4;
   const all=[...document.querySelectorAll("section[id]")];
   const home=document.getElementById("home")||all[0];
@@ -43,16 +43,29 @@
     cv.setAttribute("aria-hidden","true");
     cv.style.cssText="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;mix-blend-mode:screen";
     sec.append(cv);
+    cv.width=cv.height=1;
     const st={sec,cv,ctx:cv.getContext("2d"),cfg,w:1,h:1,dpr:1,dust:[],lets:[],vis:false};
-    new ResizeObserver(()=>{
+    const size=()=>{
+      if(!st.vis)return;
       const r=sec.getBoundingClientRect();
+      if(st.w===r.width&&st.h===r.height)return;
       const phone=innerWidth<901||(window.ANDX&&ANDX.phone);
       st.dpr=Math.min(devicePixelRatio||1,phone?1.2:1.5,Math.sqrt((phone?1400000:2500000)/Math.max(1,r.width*r.height)));
       st.w=Math.max(1,r.width);st.h=Math.max(1,r.height);
       cv.width=Math.round(st.w*st.dpr);cv.height=Math.round(st.h*st.dpr);
       seed(st);
+    };
+    const resizer=new ResizeObserver(size);
+    new IntersectionObserver(es=>{
+      st.vis=es[es.length-1].isIntersecting;
+      if(st.vis){
+        size();resizer.observe(sec);kick();
+      }else{
+        resizer.unobserve(sec);
+        // Release offscreen drawing buffers instead of keeping ten full-size canvases.
+        cv.width=cv.height=st.w=st.h=1;
+      }
     }).observe(sec);
-    new IntersectionObserver(es=>{st.vis=es[0].isIntersecting;kick()}).observe(sec);
     stages.push(st);
   }
   function draw(st,t,dt){
@@ -98,6 +111,8 @@
   }
   function frame(now){
     raf=0;
+    if(document.hidden)return;
+    if(now-last<(phone||low?32:16)){raf=requestAnimationFrame(frame);return}
     const t=now/1000,dt=Math.min(.05,(now-last)/1000||.016);last=now;
     let any=false;
     for(const st of stages)if(st.vis){any=true;draw(st,t,dt)}

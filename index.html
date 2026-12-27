@@ -13,15 +13,19 @@
   <meta property="og:description" content="Фото, видео, музыка и обучение. Посмотреть работы и записаться к ANDX.">
   <meta property="og:image" content="https://andxsexai.github.io/andxstudio/assets/andx.webp">
   <link rel="icon" href="assets/icon.svg">
-  <link rel="preload" href="assets/andx.webp" as="image">
+  <link rel="preload" as="image" href="assets/andx-mobile.webp" media="(max-width:900px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/andx.webp" media="(width > 900px)" fetchpriority="high">
   <link rel="preload" href="assets/fonts/montserrat-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261226f">
-  <script defer src="catalog.js?v=20261226f"></script>
-  <script defer src="studio.js?v=20261226f"></script>
-  <script defer src="life.js?v=20261226f"></script>
-  <script defer src="motion.js?v=20261226f"></script>
-<link rel="stylesheet" href="fx.css?v=20261226f"><link rel="stylesheet" href="safe.css?v=20261226f"><script src="device.js?v=20261226f"></script></head>
+  <link rel="stylesheet" href="style.css?v=20261228a">
+  <link rel="stylesheet" href="fx.css?v=20261228a">
+  <link rel="stylesheet" href="safe.css?v=20261228a">
+  <script defer src="device.js?v=20261228a"></script>
+  <script defer src="catalog.js?v=20261228a"></script>
+  <script defer src="studio.js?v=20261228a"></script>
+  <script defer src="life.js?v=20261228a"></script>
+  <script defer src="motion.js?v=20261228a"></script>
+</head>
 <body>
   <a class="skip" href="#services">Перейти к услугам</a>
   <svg class="defs" aria-hidden="true"><defs>
@@ -36,7 +40,13 @@
     <clipPath id="person" clipPathUnits="objectBoundingBox"><path transform="scale(.000598086 .001062699)" d="M490 941 530 858 558 820 598 725Q626 660 673 634L730 587Q748 555 802 535L809 510Q783 495 754 441L736 400 719 367 693 312 681 267 650 248 654 231 633 232 609 219 626 215 602 191 634 202 648 174 660 129 678 106 676 83 700 93 710 70 726 91 742 65 761 80 757 51 794 77 823 57 846 80 882 95 904 125 916 161 939 198 943 267Q957 254 967 277Q976 305 955 339L955 366 983 416 995 442Q1090 395 1155 443L1180 470 1194 512Q1250 580 1249 618L1273 670 1288 751 1270 834 1440 941Z"/></clipPath>
   </defs></svg>
   <header>
-    <a class="brand" href="#home" aria-label="ANDX — главная"><svg><use href="#logo"/></svg></a>
+    <a class="brand" href="#home" aria-label="ANDXSTARS — главная">
+      <svg class="short-logo" viewBox="0 0 153 30" aria-hidden="true"><use href="#logo"/></svg>
+      <svg class="full-logo" viewBox="0 0 339 30" aria-hidden="true">
+        <use href="#logo" width="153" height="30"/>
+        <path d="M188 3H165Q158 3 158 9T165 15H181Q188 15 188 21T181 27H158 M194 3H226 M210 3V28 M226 28L242 2L258 28 M265 28V3H286Q294 3 294 10T286 17H265 M281 17L295 28 M336 3H311Q304 3 304 9T311 15H329Q336 15 336 21T329 27H304" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="bevel"/>
+      </svg>
+    </a>
     <nav aria-label="Основное меню">
       <a href="#home" aria-current="location">Главная</a><a href="#about">Обо мне</a><a href="#services">Услуги</a><a href="#ai">Обучение</a><a href="#projects">Проекты</a><a href="#contact">Контакты</a>
     </nav>
@@ -80,7 +90,7 @@
       </div>
     </section>
     <section id="about" data-name="Обо мне" class="chapter">
-      <div class="portrait-two float-art"></div>
+      <div class="portrait-two float-art deferred"></div>
       <div class="copy">
         <div class="eyebrow">02 / 10 &nbsp; Обо мне</div>
         <h2>Я — <em>ANDX</em></h2>
@@ -90,7 +100,7 @@
       </div>
     </section>
     <section id="artist" data-name="Музыка и сцена" class="chapter">
-      <div class="portrait-three float-art"></div>
+      <div class="portrait-three float-art deferred"></div>
       <div class="copy">
         <div class="eyebrow">03 / 10 &nbsp; Музыка и сцена</div>
         <h2>Звучать<br><em>по-своему</em></h2>
@@ -104,7 +114,7 @@
       </div>
     </section>
     <section id="services" data-name="Услуги и цены" class="chapter">
-      <div class="portrait-four float-art"></div>
+      <div class="portrait-four float-art deferred"></div>
       <div class="wide">
         <div class="eyebrow">04 / 10 &nbsp; Услуги и цены</div>
         <h2>От идеи<br><em>до кадра</em></h2>
@@ -119,8 +129,8 @@
         <a class="pill" href="https://t.me/andxport">Мои работы в Telegram <svg><use href="#go"/></svg></a>
       </div>
       <div class="reels">
-        <button data-reel="0"><video muted playsinline loop preload="none" poster="assets/flow.webp" src="assets/flow.mp4"></video><span>Световые нити <small>00:16</small></span><i>▶</i></button>
-        <button data-reel="1"><video muted playsinline loop preload="none" poster="assets/bloom.webp" src="assets/bloom.mp4"></video><span>Куб в цвету <small>00:14</small></span><i>▶</i></button>
+        <button data-reel="0"><video muted playsinline loop preload="none" data-poster="assets/flow.webp" data-src="assets/flow.mp4"></video><span>Световые нити <small>00:16</small></span><i>▶</i></button>
+        <button data-reel="1"><video muted playsinline loop preload="none" data-poster="assets/bloom.webp" data-src="assets/bloom.mp4"></video><span>Куб в цвету <small>00:14</small></span><i>▶</i></button>
       </div>
     </section>
     <section id="design" class="chapter flip" data-name="Дизайн">
@@ -130,7 +140,7 @@
         <div class="swatches" aria-label="Палитра обложки"><button aria-label="Фиолетовый" aria-pressed="true" data-color="0"></button><button aria-label="Голубой" aria-pressed="false" data-color="-70"></button><button aria-label="Янтарный" aria-pressed="false" data-color="120"></button></div>
         <button class="pill" data-order="design">Заказать дизайн <svg><use href="#go"/></svg></button>
       </div>
-      <div class="sleeve float-art" aria-label="Пример дизайна обложки"><div class="vinyl"></div><div class="cover"><span>ANDX &nbsp; / &nbsp; 3077</span><strong>SPACE<br>DANCE</strong><small>Концепт обложки</small></div></div>
+      <div class="sleeve float-art" aria-label="Пример дизайна обложки"><div class="vinyl"></div><div class="cover deferred"><span>ANDX &nbsp; / &nbsp; 3077</span><strong>SPACE<br>DANCE</strong><small>Концепт обложки</small></div></div>
     </section>
     <section id="ai" class="chapter" data-name="Обучение ИИ">
       <div class="copy"><div class="eyebrow">07 / 10 &nbsp; Обучение</div>
@@ -186,11 +196,17 @@
           <a href="https://tenchat.ru/andxstars">TenChat</a>
           <a href="https://music.yandex.ru/artist/6024682">Яндекс Музыка</a>
         </div>
-        <footer><span>© ANDX Studio 2026</span><button data-panel="privacy">Данные и cookie</button><a href="#home">Наверх ↑</a></footer>
+        <footer><span>© ANDX Studio 2026</span><button data-panel="privacy">Данные и cookie</button><button data-cookie-settings>Настройки cookie</button><a href="#home">Наверх ↑</a></footer>
       </div>
     </section>
   </main>
   <dialog aria-labelledby="modal-title"><button class="close" aria-label="Закрыть">×</button><div id="modal"></div></dialog>
   <div id="pointer" aria-hidden="true"><svg viewBox="0 0 36 38"><path d="M4 3 31 19 18 21 14 33Z" stroke="#fff" stroke-width="1.7" fill="#973ce8" fill-opacity=".72" stroke-linejoin="round"/></svg></div>
   <noscript>Для интерактивных разделов включите JavaScript. <a href="https://t.me/andxxstars">Запись через Telegram</a></noscript>
-<script src="fx.js?v=20261226f" defer></script><script src="fx2.js?v=20261226f" defer></script><script src="fx3.js?v=20261226f" defer></script><script src="safe.js?v=20261226f" defer></script><script src="touch.js?v=20261226f" defer></script></body></html>
+  <script src="fx.js?v=20261228a" defer></script>
+  <script src="fx2.js?v=20261228a" defer></script>
+  <script src="fx3.js?v=20261228a" defer></script>
+  <script src="safe.js?v=20261228a" defer></script>
+  <script src="touch.js?v=20261228a" defer></script>
+</body>
+</html>
