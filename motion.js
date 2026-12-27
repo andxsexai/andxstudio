@@ -1,6 +1,7 @@
 "use strict";
 (()=>{
   const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+  const upright=matchMedia("(max-width:600px) and (orientation:portrait)");
   const fine=matchMedia("(hover:hover) and (pointer:fine)");
   const phone=()=>innerWidth<901||(window.ANDX&&ANDX.phone);
   const low=()=>navigator.connection?.saveData||navigator.hardwareConcurrency<4||(window.ANDX&&ANDX.tier==="low");
@@ -103,17 +104,17 @@
     paintLast=now||performance.now();
     const motion=reduce.matches?0:1;
     const mobile=phone();
-    const k=motion?.16:1;
+    const k=motion ? (mobile ? .115 : .16) : 1;
     sx=ease(sx,mx,dt,k);sy=ease(sy,my,dt,k);sp=ease(sp,tp,dt,k);
     const p=motion*sp,shape=stage.style;
     shape.setProperty("--bx",(-sx*3*motion).toFixed(2)+"px");
     // The A starts at x=42 of 1672. Keep the whole word inside the viewport.
-    const travel=p*artHeight*(mobile ? .18 : .095);
+    const travel=p*artHeight*(upright.matches ? .062 : mobile ? .18 : .095);
     shape.setProperty("--by",(-sy*2*motion+travel).toFixed(2)+"px");
     shape.setProperty("--bz",(1+p*(mobile ? .018 : .032)).toFixed(4));
     shape.setProperty("--px",(sx*3*motion-p*w*(mobile ? .008 : .019)).toFixed(2)+"px");
     shape.setProperty("--py",(sy*2*motion+travel*(mobile ? 1 : .75)).toFixed(2)+"px");
-    shape.setProperty("--pz",(1+p*(mobile ? .14 : .27)).toFixed(4));
+    shape.setProperty("--pz",(1+p*(upright.matches ? .085 : mobile ? .14 : .27)).toFixed(4));
     if(Math.abs(mx-sx)>.0004||Math.abs(my-sy)>.0004||Math.abs(tp-sp)>.0004)smoothFrame=requestAnimationFrame(paint);
   }
   function kick(){if(!smoothFrame){paintLast=performance.now();smoothFrame=requestAnimationFrame(paint)}}

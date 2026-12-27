@@ -32,7 +32,8 @@
     st.dust=Array.from({length:Math.round(c.dust*k*area)},()=>({
       x:rnd(0,st.w),y:rnd(0,st.h),vx:rnd(-8,8),vy:-rnd(6,22),s:rnd(6,c.dustMax),ph:rnd(0,6.28)
     }));
-    st.lets=Array.from({length:Math.round(c.letters*k*area)},()=>({
+    const letters=phone && (st.sec.id==="home"||st.sec.id==="about") ? 0 : Math.round(c.letters*k*area);
+    st.lets=Array.from({length:letters},()=>({
       ch:LET[Math.floor(Math.random()*LET.length)],x:rnd(0,st.w),y:rnd(0,st.h),
       vx:rnd(-6,6),vy:-rnd(5,14),sz:rnd(46,c.letMax),rot:rnd(-.5,.5),vr:rnd(-.12,.12),ph:rnd(0,6.28)
     }));

@@ -19,7 +19,7 @@ header{height:var(--bar);display:flex;align-items:center;justify-content:space-b
 header.scrolled{background:#090811dd;backdrop-filter:blur(20px);border-bottom:1px solid #d5b2ff1f}
 .brand{filter:drop-shadow(0 0 10px #d4aeff61);display:flex}
 .brand svg{width:clamp(100px,9vw,220px);height:auto}
-.brand .full-logo{display:none}
+.phone-word{display:none}
 nav,.social,.pay,.micro,.pill,.gift,.features,.hero-bottom,.eyebrow,.menu,.album-head,.times,.text-btn,footer,.phone small,.links{letter-spacing:.13em;text-transform:uppercase}
 nav{display:flex;gap:clamp(18px,3.8vw,95px);margin:auto 6vw auto auto;font-size:clamp(10px,.78vw,18px)}
 nav a{position:relative;padding:.9em 0;white-space:nowrap}
@@ -326,7 +326,6 @@ progress{width:100%;height:8px;accent-color:#db94ff}
   html{scroll-behavior:smooth}
 }
 @media (hover:none),(pointer:coarse){
-  html{scroll-behavior:auto}
   header.scrolled,.glass,dialog,#cookie-bar{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 }
 @media (max-width:900px){
@@ -337,14 +336,12 @@ progress{width:100%;height:8px;accent-color:#db94ff}
     height:calc(var(--bar) + env(safe-area-inset-top,0px));
   }
   .menu{width:44px;height:44px;padding:14px 10px;align-content:center}
-  .brand{width:min(41vw,190px);min-width:0}
-  .brand .short-logo{display:none}
-  .brand .full-logo{display:block;width:100%}
+  .brand svg{width:clamp(86px,24vw,110px)}
   .pay,.menu{flex-shrink:0}
   .pay{min-height:40px}
   .social a{min-width:36px;min-height:36px}
 
-  /* The 1672 × 941 picture stays intact in the flow, independent of screen height. */
+  /* Tablets and landscape retain the wide picture. */
   .stage{
     display:flex;
     flex-direction:column;
@@ -403,21 +400,78 @@ progress{width:100%;height:8px;accent-color:#db94ff}
   .progress{gap:.7em}
   .progress i{width:9vw}
 }
+@media (max-width:600px), (max-width:900px) and (hover:none) and (max-height:500px){
+  #home{background:var(--bg)}
+  #about{background:radial-gradient(ellipse at 60% 31%,#422352 0,transparent 52%),var(--bg)}
+  .portrait-two{
+    inset:0 auto auto 11%;
+    width:90%;height:auto;
+    aspect-ratio:504/774;
+    transform:none;
+    background:url(assets/about-phone.webp) center/100% 100% no-repeat;
+    -webkit-mask:linear-gradient(transparent,#000 9% 67%,transparent 99%),linear-gradient(90deg,transparent,#000 10% 78%,transparent 98%);
+    -webkit-mask-composite:source-in;
+    mask:linear-gradient(transparent,#000 9% 67%,transparent 99%),linear-gradient(90deg,transparent,#000 10% 78%,transparent 98%);
+    mask-composite:intersect;
+  }
+}
 @media (max-width:600px){
   :root{--bar:56px}
-  .portrait-two{
-    inset:0 0 auto;
-    width:100%;
-    left:0;
-    height:78vw;
-    transform:none;
-    background:url(assets/studio.webp) 72% 42%/auto 128% no-repeat;
-    mask:linear-gradient(transparent 4%,#000 16% 78%,transparent 98%),linear-gradient(90deg,transparent,#000 12% 92%,transparent);
-    -webkit-mask:linear-gradient(transparent 4%,#000 16% 78%,transparent 98%),linear-gradient(90deg,transparent,#000 12% 92%,transparent);
-    mask-composite:intersect;
-    -webkit-mask-composite:source-in;
+  #about{padding-top:119vw}
+}
+@media (min-width:601px) and (max-width:900px) and (hover:none) and (max-height:500px){
+  .portrait-two{inset:50% auto auto 54%;width:48%;transform:translateY(-50%)}
+}
+@media (max-width:600px) and (orientation:portrait){
+  .stage{
+    justify-content:flex-start;
+    padding-top:calc(var(--bar) - 12px + env(safe-area-inset-top,0px));
+    gap:clamp(12px,4.5vw,24px);
+    background:radial-gradient(ellipse 96% 48% at 48% 31%,#4a2465 0,#1d102d 62%,transparent 100%);
   }
-  #about{padding-top:72vw}
+  .art{
+    aspect-ratio:3/4;
+    margin-bottom:-36vw;
+    isolation:isolate;
+    overflow:hidden;
+    -webkit-mask:linear-gradient(#000 73%,transparent 98%);
+    mask:linear-gradient(#000 73%,transparent 98%);
+  }
+  .back{
+    background:radial-gradient(ellipse at 85% 43%,#9442bf5e,transparent 35%),
+      radial-gradient(ellipse at 19% 46%,#b657d948,transparent 32%);
+    -webkit-mask:none;
+    mask:none;
+  }
+  .portrait{
+    clip-path:none;
+    background-image:url(assets/hero-phone.webp);
+    transform-origin:50% 35%;
+    -webkit-mask:url(assets/hero-phone.svg) center/100% 100% no-repeat;
+    mask:url(assets/hero-phone.svg) center/100% 100% no-repeat;
+  }
+  .flare{
+    background:radial-gradient(ellipse at 12% 19%,#f8cbff45,transparent 9%),
+      radial-gradient(ellipse at 91% 13%,#efbfff55,transparent 8%);
+  }
+  .phone-word{
+    display:block;position:absolute;inset:61% 3% auto;width:94%;height:auto;aspect-ratio:740/117;
+    background:url(assets/andxstars.svg) center/contain no-repeat;
+    filter:drop-shadow(0 3px 4px #16031f) drop-shadow(0 0 11px #cd65ff5c);
+  }
+  .hero-copy{margin-inline:4%;text-align:center}
+  .profession{font-size:5.5vw;letter-spacing:.06em;margin:auto;white-space:nowrap}
+  .profession br{display:none}
+  .micro{font-size:clamp(9px,2.4vw,14px)}
+  .intro-buttons{margin:clamp(14px,5vw,25px) auto 0;justify-content:center}
+  .gift{margin:12px auto 0;text-align:center}
+  .features{margin-block:auto}
+  .chapter{background-color:var(--bg)}
+  .chapter:after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+    background:linear-gradient(var(--bg),transparent 7%,transparent 93%,var(--bg));
+  }
+  .chapter>.wide,.chapter>.album,.chapter>.phone,.chapter>.wheel{position:relative;z-index:1}
 }
 @media (max-width:375px){
   .main-cta{padding-inline:1.4em;font-size:9.5px}
@@ -429,12 +483,16 @@ progress{width:100%;height:8px;accent-color:#db94ff}
   .social{gap:4px}
 }
 @media (max-width:600px) and (max-aspect-ratio:1/2){
-  .profession{font-size:7.6vw}
   .micro{font-size:2.6vw;margin-top:3vw}
   .intro-buttons{margin-top:7vw}
   .main-cta{font-size:2.75vw}
   .gift{margin-top:4vw}
   .features>a,.features>button{height:25vw;font-size:2.5vw}
+}
+@media (max-width:600px) and (min-aspect-ratio:9/17) and (orientation:portrait){
+  .stage{gap:10px}
+  .intro-buttons{margin-top:12px}
+  .gift{margin-top:8px}
 }
 /* Put controls next to one another on wide phones, without stretching the image. */
 @media (min-width:640px) and (max-width:900px) and (orientation:landscape){

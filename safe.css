@@ -9,7 +9,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:600px){
   #cookie-bar{left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));width:auto}
 }
-@media (max-width:900px){.fx .fx-i{--ry:36px}}
+@media (max-width:900px){
+  .fx .fx-i{
+    scale:1;translate:0 12px;will-change:auto;
+    transition:opacity .68s ease-out,translate .78s cubic-bezier(.22,.68,.26,1);
+  }
+  .fx .fx-in .fx-i{translate:0 0}
+  .fx .fx-i.float-art,.fx .fx-in .fx-i.float-art{translate:none}
+}
 #home>#cookie-bar{
   position:relative;inset:auto;z-index:2;margin:0 auto;width:min(92%,720px);
   display:flex;align-items:center;justify-content:space-between;gap:12px;

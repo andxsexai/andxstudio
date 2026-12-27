@@ -1,11 +1,17 @@
 (()=>{
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine=matchMedia("(pointer:fine)").matches;
+  const mobile=matchMedia("(max-width:900px)").matches;
   if(reduce)return;
   document.documentElement.classList.add("fx");
   const secs=[...document.querySelectorAll("section[id]")].filter(s=>s.id!=="home");
   secs.forEach(s=>[...s.children].forEach((c,i)=>{c.classList.add("fx-i");c.style.setProperty("--i",Math.min(i,8))}));
-  const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("fx-in",e.isIntersecting)),{threshold:.12});
+  const io=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      entry.target.classList.toggle("fx-in",entry.isIntersecting);
+      if(mobile&&entry.isIntersecting)io.unobserve(entry.target);
+    }
+  },mobile?{rootMargin:"48px 0px",threshold:0}:{threshold:.12});
   secs.forEach(s=>io.observe(s));
   if(!fine)return;
   const g=document.createElement("div");

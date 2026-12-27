@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 705 940" preserveAspectRatio="none">
+  <defs>
+    <!-- Keep the skyline and the planet outside the title on the original sheet. -->
+    <linearGradient id="scene" x2="0" y2="1">
+      <stop offset=".057" stop-color="white" stop-opacity="0"/>
+      <stop offset=".12" stop-color="white"/>
+      <stop offset=".212" stop-color="white"/>
+      <stop offset=".309" stop-color="white" stop-opacity="0"/>
+      <stop offset=".518" stop-color="white" stop-opacity="0"/>
+      <stop offset=".615" stop-color="white"/>
+      <stop offset=".81" stop-color="white"/>
+      <stop offset=".995" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="705" height="940" fill="url(#scene)"/>
+  <!-- The contour across the old title follows the cheek, ear and collar. -->
+  <path fill="white" d="M167 164L182 236L210 255L218 271L226 305Q236 322 242 340Q253 373 263 387Q281 431 312 473L332 500L344 514L331 535L292 552L270 574L253 591L229 614L198 633H705V463L686 444Q664 424 634 420Q608 418 580 426L530 441L505 397L492 375L490 343Q507 324 506 295Q505 267 491 264Q484 260 477 269L461 185L410 148Z"/>
+</svg>

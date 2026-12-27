@@ -170,6 +170,17 @@ if("IntersectionObserver" in window){
     }
   },{rootMargin:"0px 0px -1px"});
   artwork.forEach(el=>observer.observe(el));
+  // Start loading the next portrait with the first swipe, before it comes into view.
+  if(matchMedia("(max-width:900px)").matches && !navigator.connection?.saveData){
+    const about=$(".portrait-two");
+    const warmPortrait=()=>{
+      if(window.scrollY<=0 || window.scrollY>window.innerHeight)return;
+      observer.unobserve(about);
+      revealArt(about);
+      window.removeEventListener("scroll",warmPortrait);
+    };
+    window.addEventListener("scroll",warmPortrait,{passive:true});
+  }
 }else artwork.forEach(revealArt);
 
 $$(".reels video").forEach(v=>{
