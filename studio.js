@@ -59,7 +59,7 @@ dialog.addEventListener("click",e=>{
 function panel(type) {
   switch(type) {
     case "menu":
-      show("Разделы",chapters.map((s,i)=>`<a href="#${s.id}" class="row"><small>${number(i)}</small><b>${s.dataset.name}</b>${arrow}</a>`).join("")+'<button class="text-btn" data-panel="pay">Оплата ↗</button>');
+      show("Разделы",`<a class="row artlive-menu" href="https://andx-threads.vercel.app/play" target="_blank" rel="noopener"><small>✦</small><b>ARTLIVE · Игра и кабинет</b>${arrow}</a><a class="text-btn" href="https://andx-threads.vercel.app/play#register" target="_blank" rel="noopener">Подать заявку · 15 вопросов ↗</a>`+chapters.map((s,i)=>`<a href="#${s.id}" class="row"><small>${number(i)}</small><b>${s.dataset.name}</b>${arrow}</a>`).join("")+'<button class="text-btn" data-panel="pay">Оплата ↗</button>');
       break;
     case "music":
       show("Релизы ANDX",songRows(tracks)+'<div class="inline"><a href="https://music.yandex.ru/artist/6024682">Яндекс Музыка ↗</a><a href="https://music.apple.com/us/artist/andx/1665364455">Apple Music ↗</a><a href="https://ok.ru/music/artist/122900633854714">ОК Музыка ↗</a></div>',"Выберите трек");
@@ -77,6 +77,7 @@ function panel(type) {
       break;
     case "privacy":
       show("Данные и cookie",`<p>Сайт не ставит рекламные или аналитические cookie. Ответы в ANDX Quest, выбор бонуса и отметки о выполнении сохраняются в этом браузере. Результат рассчитывается на устройстве.</p>
+      <p>ARTLIVE открывается на отдельном сайте. Игра и просмотр кабинета доступны без регистрации. Для заявки понадобятся псевдоним, режим, настройки маршрута и данные для входа. Пароль и секретная фраза проверяются по хешам. Для входа используется cookie сеанса. Разработчик отдельно подтверждает регистрацию и подключение соцсетей.</p>
       <p>Если решишь обсудить план, можно отредактировать короткое резюме перед переходом в Telegram. Полный список ответов остаётся на устройстве.</p>
       <p>Текст заявки формируется на устройстве. При переходе он передаётся Telegram в ссылке и открывается как черновик. Сообщение отправляете вы. Не указывайте пароли, данные карт и другую конфиденциальную информацию.</p>
       <p>Оплата проходит на сайте Lava.top. Хостинг, соцсети и внешние сервисы обрабатывают данные по своим правилам.</p>
@@ -113,7 +114,7 @@ function order(key,context=""){
       <label>Как к вам обращаться?<input name="name" maxlength="60" placeholder="Имя" autocomplete="given-name"></label>
       <label>Задача и удобное время<textarea maxlength="480" name="task" rows="2" placeholder="Что хотите обсудить? Когда удобно созвониться?"></textarea></label>
       <button class="pill" type="submit">${key==="free"?"Записаться в Telegram":"Обсудить в Telegram"} ${arrow}</button>
-      <small>Откроется черновик для @andxxstars. Нажмите «Отправить» в Telegram, чтобы я получил заявку.</small>
+      <small>Откроется черновик для @andxstars. Нажмите «Отправить» в Telegram, чтобы я получил заявку.</small>
       <button class="copy-request" type="button">Скопировать заявку</button>
     </form>
     ${key!=="free"&&isPromo()?'<button class="text-btn" data-order="free" data-promo>30 минут бесплатно · до 31 декабря ↗</button>':""}

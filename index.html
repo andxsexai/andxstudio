@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#090810">
   <meta name="description" content="Съёмка Reels и фото, музыка ANDX, обучение ИИ и занятия в ANDX Studio. Индивидуальная консультация «Биометрия личности» и запись в Telegram.">
   <meta property="og:title" content="ANDXSTARS · ANDX Studio">
-  <meta property="og:description" content="Фото, видео, музыка и обучение. Посмотреть работы и записаться к ANDX.">
+  <meta property="og:description" content="Сыграть в ARTLIVE, подобрать свой режим развития и посмотреть работы ANDX.">
   <meta property="og:image" content="https://andxsexai.github.io/andxstudio/assets/andx.webp">
   <link rel="icon" href="assets/icon.svg">
   <link rel="preload" as="image" href="assets/hero-phone.webp" media="(max-width:600px) and (orientation:portrait)" fetchpriority="high">
@@ -22,10 +22,11 @@
   <link rel="stylesheet" href="fx.css?v=20261228e">
   <link rel="stylesheet" href="safe.css?v=20261228e">
   <script defer src="device.js?v=20261228e"></script>
-  <script defer src="catalog.js?v=20261228e"></script>
-  <script defer src="studio.js?v=20261228e"></script>
+  <script defer src="catalog.js?v=20261231art2"></script>
+  <script defer src="studio.js?v=20261231art2"></script>
   <script defer src="quest.js?v=20261228e"></script>
   <script defer src="motion.js?v=20261228e"></script>
+  <link rel="stylesheet" href="artlive.css?v=20261231art2">
 </head>
 <body>
   <a class="skip" href="#services">Перейти к услугам</a>
@@ -45,7 +46,8 @@
     <nav aria-label="Основное меню">
       <a href="#home" aria-current="location">Главная</a><a href="#about">Обо мне</a><a href="#services">Услуги</a><a href="#ai">Обучение</a><a href="#projects">Проекты</a><a href="#contact">Контакты</a>
     </nav>
-    <button class="pay" data-panel="pay"><svg viewBox="0 0 24 24" fill="none"><path d="M2 8h20M6 15h4" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="4" width="20" height="15" rx="3" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>Оплата</button>
+    <a class="artlive-link" href="https://andx-threads.vercel.app/play" target="_blank" rel="noopener" aria-label="Войти в ARTLIVE в новом окне"><b>Войти в</b> ARTLIVE <span>↗</span></a>
+    <button aria-label="Оплата" class="pay" data-panel="pay"><svg viewBox="0 0 24 24" fill="none"><path d="M2 8h20M6 15h4" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="4" width="20" height="15" rx="3" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>Оплата</button>
     <button class="menu" data-panel="menu" aria-label="Открыть меню"><i></i><i></i><i></i></button>
   </header>
   <main>
@@ -62,7 +64,7 @@
         <div class="hero-copy">
           <div class="profession">Креативный <br>продюсер</div>
           <div class="micro">Медиа · Обучение · Развитие · Музыка</div>
-          <div class="intro-buttons"><a href="#contact" class="pill main-cta">Начать сотрудничество <svg><use href="#go"/></svg></a>
+          <div class="intro-buttons"><a href="https://andx-threads.vercel.app/play#game" rel="noopener" target="_blank" class="pill main-cta">Играть в ARTLIVE <svg><use href="#go"/></svg></a>
             <button class="circle" data-reel="0" aria-label="Смотреть видео"><svg><use href="#play"/></svg></button>
           </div>
           <button class="gift" data-order="free" hidden>Предновогодняя акция · 30 мин бесплатно <span>↗</span></button>
@@ -78,7 +80,7 @@
           <div class="social">
             <a href="https://youtube.com/@andxstars" aria-label="YouTube"><svg><use href="#yt"/></svg></a>
             <a href="https://www.instagram.com/andxstars/" aria-label="Instagram"><svg><use href="#ig"/></svg></a>
-            <a href="https://t.me/andxxstars" aria-label="Личный Telegram"><svg><use href="#tg"/></svg></a>
+            <a href="https://t.me/andxxstars" aria-label="Канал МОЙТАЙМ"><svg><use href="#tg"/></svg></a>
             <a href="https://vk.com/star_enot" aria-label="ВКонтакте"><svg><use href="#vk"/></svg></a>
             <a href="#artist" aria-label="Музыка"><svg><use href="#note"/></svg></a>
           </div>
@@ -180,9 +182,9 @@
         <div class="actions"><button class="pill" data-order="general" id="book">Оставить заявку <svg><use href="#go"/></svg></button>
           <button class="text-btn" data-panel="catalog">Каталог и цены ↗</button><button class="text-btn" data-panel="pay">Оплата ↗</button></div>
         <div class="links">
-          <a href="https://t.me/andxxstars">Личный Telegram</a>
+          <a href="https://t.me/andxstars">Личный Telegram</a>
           <a href="https://t.me/andxport">Портфолио</a>
-          <a href="https://t.me/andxstars">Беседка</a>
+          <a href="https://t.me/andxxstars">Канал МОЙТАЙМ</a>
           <a href="https://www.instagram.com/andxstars/">Instagram</a>
           <a href="https://instagram.com/andxshop?igshid">Магазин</a>
           <a href="https://vk.com/star_enot">ВКонтакте</a>
@@ -192,13 +194,13 @@
           <a href="https://tenchat.ru/andxstars">TenChat</a>
           <a href="https://music.yandex.ru/artist/6024682">Яндекс Музыка</a>
         </div>
-        <footer><span>© ANDX Studio 2026</span><button data-panel="privacy">Данные и cookie</button><button data-cookie-settings>Настройки cookie</button><a href="#home">Наверх ↑</a></footer>
+        <footer><a href="https://artlive-andxstars.vercel.app/review" rel="noreferrer">Вход разработчика</a><span>© ANDX Studio 2026</span><button data-panel="privacy">Данные и cookie</button><button data-cookie-settings>Настройки cookie</button><a href="#home">Наверх ↑</a></footer>
       </div>
     </section>
   </main>
   <dialog aria-labelledby="modal-title"><button class="close" aria-label="Закрыть">×</button><div id="modal"></div></dialog>
   <div id="pointer" aria-hidden="true"><svg viewBox="0 0 36 38"><path d="M4 3 31 19 18 21 14 33Z" stroke="#fff" stroke-width="1.7" fill="#973ce8" fill-opacity=".72" stroke-linejoin="round"/></svg></div>
-  <noscript>Для интерактивных разделов включите JavaScript. <a href="https://t.me/andxxstars">Запись через Telegram</a></noscript>
+  <noscript>Для интерактивных разделов включите JavaScript. <a href="https://t.me/andxstars">Запись через Telegram</a></noscript>
   <script src="fx.js?v=20261228e" defer></script>
   <script src="fx2.js?v=20261228e" defer></script>
   <script src="fx3.js?v=20261228e" defer></script>

@@ -121,7 +121,7 @@ const tracks = [
   }
 ];
 
-const telegram = "https://t.me/andxxstars";
+const telegram = "https://t.me/andxstars";
 const consultationURL = "https://app.lava.top/products/b12821ad-dd4a-46e2-addf-ef5edc67dea9";
 const subscriptions = [
   ["MYPAGE", "Бот для каруселей", "500", "c3a70702-f7da-4fa6-9db6-ab5398786ec7"],
